@@ -121,8 +121,8 @@ HEAD_RE = re.compile(r"^\*\*(.+?)\*\*(.*?)\s*\|\s*(.+)$")
 
 def photo_uri(c):
     """Data URI of the tenant photo when the config asks for one (config key photo: true); None otherwise.
-    The file path comes from resume-content.json key 'photo', relative to the tenant folder. Off by default:
-    US and many EU employers prefer no photo, so turn it on per config."""
+    The file path comes from resume-content.json key 'photo', relative to the tenant folder. Off unless set;
+    --new copies the base config's choice. US and many EU employers prefer no photo."""
     rel = CONTENT.get("photo")
     if not (c.get("photo") and rel):
         return None
@@ -273,6 +273,8 @@ def new_config(app_id, key, company, headline, summary):
     b = CONFIGS["base"]
     CONFIGS[key] = dict(out=f"applications/{app_id}/{FILE_NAME}_{co}_Resume", headline=headline, summary=summary,
                         select={k: list(v) for k, v in b.get("select", {}).items()}, skills=list(b["skills"]), projects=list(b["projects"]))
+    if "photo" in b:
+        CONFIGS[key]["photo"] = b["photo"]      # new variants follow the base photo choice
     save_config(key)
 
 

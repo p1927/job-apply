@@ -28,7 +28,7 @@ Check: `python3 tools/check_resume_style.py` must print 0 problems, then read th
 
 ## 3. Design (what `tools/make_resumes.py` renders)
 Serif name, one accent colour (dark blue) on the role line and section headings, thin rules, dates aligned right, bold project names, a label column for skills, small grey contact line. Nothing decorative that a parser would read as text.
-Photo: optional, off by default. US employers and most platforms prefer no photo, and a photo can trigger bias filters. Turn it on per config for markets where it is normal (`"photo": true` in the config, and `"photo": "<path inside the tenant folder>"` at the top of `resume-content.json`). It is a round 25 mm picture beside the name, embedded in the PDF, with empty alt text.
+Photo: optional, off by default. US employers and most platforms prefer no photo, and a photo can trigger bias filters. New variants (`--new`) copy the `base` config's photo setting; change it per config. Turn it on per config for markets where it is normal (`"photo": true` in the config, and `"photo": "<path inside the tenant folder>"` at the top of `resume-content.json`). It is a round 25 mm picture beside the name, embedded in the PDF, with empty alt text.
 
 ## 4. Skills to show (research)
 - Huntr (121,788 postings, July 2026): most often required are Python 39%, JavaScript 36%, TypeScript 30%, Java 29%, problem-solving 23%. Docker, AWS, Kubernetes and Agile are more often "preferred". On resumes of people who reached interviews: Python, Git, TypeScript, JavaScript, Docker, SQL, PostgreSQL, CI/CD, GitHub Actions.

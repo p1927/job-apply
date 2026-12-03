@@ -281,7 +281,13 @@ def test_resumes(root):
     check("resumes: --new builds md at applications/<APP>/Jane_Doe_<Company>_Resume", rc == 0 and os.path.exists(p), out)
     t = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
     check("resumes: contact block from applicant-details.md", "Testville, Testland | jane.doe@example.test | +46 701234567" in t and "linkedin.com/in/jane-doe-test | github.com/janedoe-test" in t and "Work authorization line." in t, t[:300])
-    rc, out = run(root, "make_resumes.py", "--new", "APP-900", "--key", "bad", "--headline", "We leverage robust systems — fast",
+    keep = rd(root, "resume-content.json")
+    doc = json.loads(keep); doc["configs"]["base"]["photo"] = True
+    wr(root, "resume-content.json", json.dumps(doc))
+    rc, out = run(root, "make_resumes.py", "--new", "APP-900", "--key", "pic", "--company", "Pic", "--headline", "H", "--summary", "S", "--no-pdf")
+    check("resumes: --new copies the base photo setting", rc == 0 and json.loads(rd(root, "resume-content.json"))["configs"]["pic"].get("photo") is True, out)
+    wr(root, "resume-content.json", keep)
+    rc, out = run(root, "make_resumes.py", "--new", "APP-900", "--key", "bad","--headline", "We leverage robust systems — fast",
                   "--summary", "Passionate about 35% gains.", "--no-pdf", "--out", "applications/APP-900/bad")
     check("resumes: warns on banned words, em dash and claims", rc == 0 and out.count("WARNING") >= 4 and "em dash" in out and "35%" in out and "leverage" in out, out)
     rc, out = run(root, "make_resumes.py", "base", "--no-pdf", "--out", "applications/APP-900/alt")
