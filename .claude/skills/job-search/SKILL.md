@@ -39,7 +39,7 @@ Engine docs: `docs/RESUME-GUIDE.md` (resumes), `.claude/skills/job-search/ats-pl
 - Then run `python3 tools/coverage.py <file>.json --add --category <cat>`; every missing item becomes a `New` ledger row and is reviewed like any other card.
 - LinkedIn is searched card by card, not from memory. Per queue entry:
   1. Open the results URL in a new tab.
-  2. Run `tools/linkedin_harvest.js` as one `run` call (it scrolls the container and returns every card as TSV).
+  2. Run `tools/linkedin_guest.js` as one `run` call (guest search endpoint, 10 cards per page, tested 2026-12-12, works on the new layout and gives ids). `tools/linkedin_harvest.js` (scrolls the page) returns nothing on the new layout; use it only as a fallback.
   3. Pipe the TSV into `python3 tools/coverage.py - --add --category <cat>`.
   4. Review the `New` rows.
   5. Mark the queue entry done.
