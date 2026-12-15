@@ -89,7 +89,8 @@ CONTACT = [x for x in (
 
 
 def build_md(c):
-    L = [f"# {_C['name']}", c["headline"], *CONTACT, "", "## Professional Summary", c["summary"], "", "## Professional Experience"]
+    contact = CONTACT[:2] + ([c["footer"]] if c.get("footer") else CONTACT[2:])   # a config may override contact_footer (e.g. UAE roles needing sponsorship)
+    L = [f"# {_C['name']}", c["headline"], *contact, "", "## Professional Summary", c["summary"], "", "## Professional Experience"]
     for job in EXPERIENCE:
         keys = c.get("select", {}).get(job["id"]) or list(job["bullets"])
         L += [f"**{job['title']}**, {job['company']}, {job['place']} | {job['dates']}"] + ["- " + job["bullets"][k] for k in keys] + [""]
